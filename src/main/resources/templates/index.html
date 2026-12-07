@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Trang chủ')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('home')}"></nav>
+
+<main class="container py-4">
+  <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
+    <h1 class="h3 mb-0">Sản phẩm</h1>
+    <span class="text-muted small">Giá từ thấp đến cao, lấy bằng GraphQL</span>
+  </div>
+  <div id="catBar" class="d-flex flex-wrap gap-2 mb-4" role="group" aria-label="Lọc theo Category"></div>
+  <div id="products" class="row g-3"></div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script th:src="@{/js/home.js}"></script>
+</body>
+</html>

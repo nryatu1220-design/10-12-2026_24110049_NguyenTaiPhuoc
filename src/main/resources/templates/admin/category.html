@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Category')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('category')}"></nav>
+
+<main class="container py-4">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+    <h1 class="h3 mb-0">Category</h1>
+    <div class="btn-group" role="group" aria-label="Chọn API">
+      <input type="radio" class="btn-check" name="apiMode" id="m-rest" value="rest" autocomplete="off">
+      <label class="btn btn-outline-secondary btn-sm" for="m-rest">REST</label>
+      <input type="radio" class="btn-check" name="apiMode" id="m-gql" value="graphql" autocomplete="off">
+      <label class="btn btn-outline-secondary btn-sm" for="m-gql">GraphQL</label>
+    </div>
+  </div>
+
+  <div class="panel p-3">
+    <div class="d-flex flex-wrap gap-2 justify-content-between mb-3">
+      <form id="searchForm" class="d-flex gap-2" role="search">
+        <input id="keyword" type="search" class="form-control" placeholder="Tìm theo tên Category" style="min-width:240px">
+        <button class="btn btn-outline-secondary" type="submit">Tìm</button>
+      </form>
+      <button id="btnAdd" class="btn btn-accent" type="button"><i class="bi bi-plus-lg"></i> Thêm Category</button>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead><tr><th>Id</th><th>Icon</th><th>Tên</th><th class="text-end">Thao tác</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mt-3 gap-2">
+      <span class="text-muted small">Tổng: <span id="total">0</span> category · đang dùng <span id="modeLabel" class="fw-semibold"></span></span>
+      <nav aria-label="Phân trang"><ul id="pager" class="pagination pagination-sm mb-0"></ul></nav>
+    </div>
+  </div>
+</main>
+
+<div class="modal fade" id="formModal" tabindex="-1" aria-labelledby="formTitle" aria-hidden="true">
+  <div class="modal-dialog">
+    <form id="catForm" class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="formTitle">Thêm Category</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="c_id">
+        <div class="mb-3">
+          <label class="form-label" for="c_name">Tên Category</label>
+          <input id="c_name" class="form-control" required maxlength="200">
+        </div>
+        <div class="mb-2">
+          <label class="form-label" for="c_file">Icon</label>
+          <input id="c_file" type="file" accept="image/*" class="form-control">
+          <div class="form-text">Bỏ trống khi cập nhật để giữ icon cũ.</div>
+        </div>
+        <img id="c_preview" class="thumb mt-2 d-none" alt="Xem trước icon">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+        <button type="submit" class="btn btn-accent">Lưu</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script th:src="@{/js/category.js}"></script>
+</body>
+</html>

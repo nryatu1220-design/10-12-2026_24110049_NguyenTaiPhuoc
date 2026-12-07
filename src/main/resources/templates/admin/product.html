@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Product')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('product')}"></nav>
+
+<main class="container py-4">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+    <h1 class="h3 mb-0">Product</h1>
+    <div class="btn-group" role="group" aria-label="Chọn API">
+      <input type="radio" class="btn-check" name="apiMode" id="m-rest" value="rest" autocomplete="off">
+      <label class="btn btn-outline-secondary btn-sm" for="m-rest">REST</label>
+      <input type="radio" class="btn-check" name="apiMode" id="m-gql" value="graphql" autocomplete="off">
+      <label class="btn btn-outline-secondary btn-sm" for="m-gql">GraphQL</label>
+    </div>
+  </div>
+
+  <div class="panel p-3">
+    <div class="d-flex flex-wrap gap-2 justify-content-between mb-3">
+      <form id="searchForm" class="d-flex gap-2" role="search">
+        <input id="keyword" type="search" class="form-control" placeholder="Tìm theo tên sản phẩm" style="min-width:240px">
+        <button class="btn btn-outline-secondary" type="submit">Tìm</button>
+      </form>
+      <button id="btnAdd" class="btn btn-accent" type="button"><i class="bi bi-plus-lg"></i> Thêm sản phẩm</button>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead><tr><th>Id</th><th>Ảnh</th><th>Tên</th><th>Category</th><th class="text-end">Đơn giá</th><th class="text-end">Giảm</th><th class="text-end">SL</th><th>Trạng thái</th><th class="text-end">Thao tác</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mt-3 gap-2">
+      <span class="text-muted small">Tổng: <span id="total">0</span> sản phẩm · đang dùng <span id="modeLabel" class="fw-semibold"></span></span>
+      <nav aria-label="Phân trang"><ul id="pager" class="pagination pagination-sm mb-0"></ul></nav>
+    </div>
+  </div>
+</main>
+
+<div class="modal fade" id="formModal" tabindex="-1" aria-labelledby="formTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <form id="prodForm" class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="formTitle">Thêm sản phẩm</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="p_id">
+        <div class="row g-3">
+          <div class="col-md-8">
+            <label class="form-label" for="p_name">Tên sản phẩm</label>
+            <input id="p_name" class="form-control" required maxlength="500">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="p_category">Category</label>
+            <select id="p_category" class="form-select" required></select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="p_price">Đơn giá (VND)</label>
+            <input id="p_price" type="number" min="0" step="1000" class="form-control" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="p_discount">Giảm giá (%)</label>
+            <input id="p_discount" type="number" min="0" max="100" step="1" value="0" class="form-control">
+          </div>
+          <div class="col-md-2">
+            <label class="form-label" for="p_quantity">Số lượng</label>
+            <input id="p_quantity" type="number" min="0" step="1" value="0" class="form-control">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="p_status">Trạng thái</label>
+            <select id="p_status" class="form-select">
+              <option value="1">Đang bán</option>
+              <option value="0">Ngừng bán</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="p_desc">Mô tả</label>
+            <textarea id="p_desc" class="form-control" rows="2" maxlength="500"></textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="p_file">Ảnh</label>
+            <input id="p_file" type="file" accept="image/*" class="form-control">
+            <div class="form-text">Bỏ trống khi cập nhật để giữ ảnh cũ.</div>
+            <img id="p_preview" class="thumb mt-2 d-none" alt="Xem trước ảnh">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+        <button type="submit" class="btn btn-accent">Lưu</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script th:src="@{/js/product.js}"></script>
+</body>
+</html>
